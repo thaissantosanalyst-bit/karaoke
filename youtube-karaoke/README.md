@@ -15,9 +15,9 @@ que você enviou:
 
 | id | youtubeId | status |
 |---|---|---|
-| `sample-001` | `CfQtrMhXQFg` | título/artista **não confirmados** |
-| `sample-002` | `3fC_wuiZ8Lk` | título/artista **não confirmados** |
-| `sample-003` | `Pvyr14QHd14` | título/artista **não confirmados** |
+| `sample-001` | `CfQtrMhXQFg` | Imperfeito/Coral Canto Jovem e Rayssa Andreoli |
+| `sample-002` | `3fC_wuiZ8Lk` | Meu Mestre/Lázaro |
+| `sample-003` | `Pvyr14QHd14` | Ninguém explica Deus/Preto no Branco e Gabriela Rocha|
 
 Não consegui buscar automaticamente o título/artista/duração desses vídeos
 (a ferramenta de busca retornou erro 429 — limite de requisições do

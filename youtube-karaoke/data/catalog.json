@@ -4,9 +4,9 @@
   "songs": [
     {
       "id": "sample-001",
-      "title": "[CONFIRMAR TÍTULO] — faixa de exemplo 1",
-      "artist": "[CONFIRMAR ARTISTA]",
-      "category": "Exemplo",
+      "title": "Imperfeito",
+      "artist": "Coral Canto Jovem e Rayssa Andreoli",
+      "category": "Coral congregacional",
       "language": "pt-BR",
       "year": null,
       "level": 3,
@@ -14,15 +14,15 @@
       "thumbnail": "https://img.youtube.com/vi/CfQtrMhXQFg/hqdefault.jpg",
       "lyricsFile": "data/lyrics/sample-001.lrc",
       "durationSeconds": null,
-      "tags": ["exemplo"],
+      "tags": ["coral"],
       "status": "ativo",
       "adminNotes": "Placeholder gerado a partir do link fornecido pelo usuário. Não foi possível confirmar título/artista/duração automaticamente — edite estes campos e o arquivo .lrc antes de publicar."
     },
     {
       "id": "sample-002",
-      "title": "[CONFIRMAR TÍTULO] — faixa de exemplo 2",
-      "artist": "[CONFIRMAR ARTISTA]",
-      "category": "Exemplo",
+      "title": "Meu Mestre",
+      "artist": "Lázaro",
+      "category": "Louvor",
       "language": "pt-BR",
       "year": null,
       "level": 3,
@@ -30,15 +30,15 @@
       "thumbnail": "https://img.youtube.com/vi/3fC_wuiZ8Lk/hqdefault.jpg",
       "lyricsFile": "data/lyrics/sample-002.lrc",
       "durationSeconds": null,
-      "tags": ["exemplo"],
+      "tags": ["louvor"],
       "status": "ativo",
       "adminNotes": "Placeholder gerado a partir do link fornecido pelo usuário. Não foi possível confirmar título/artista/duração automaticamente — edite estes campos e o arquivo .lrc antes de publicar."
     },
     {
       "id": "sample-003",
-      "title": "[CONFIRMAR TÍTULO] — faixa de exemplo 3",
-      "artist": "[CONFIRMAR ARTISTA]",
-      "category": "Exemplo",
+      "title": "Niguém explica Deus",
+      "artist": "Preto no Branco e Gabriela Rocha",
+      "category": "Contemporâneo",
       "language": "pt-BR",
       "year": null,
       "level": 3,
@@ -46,7 +46,7 @@
       "thumbnail": "https://img.youtube.com/vi/Pvyr14QHd14/hqdefault.jpg",
       "lyricsFile": "data/lyrics/sample-003.lrc",
       "durationSeconds": null,
-      "tags": ["exemplo"],
+      "tags": ["contemporaneo"],
       "status": "ativo",
       "adminNotes": "Placeholder gerado a partir do link fornecido pelo usuário. Não foi possível confirmar título/artista/duração automaticamente — edite estes campos e o arquivo .lrc antes de publicar."
     }
