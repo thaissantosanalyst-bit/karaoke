@@ -78,14 +78,28 @@ async function loadLyrics(song: Song): Promise<LyricLine[]> {
 function mountYouTubePlayer(container: HTMLElement, song: Song, lyrics: LyricLine[]): Promise<void> {
   return new Promise((resolve) => {
     let lastLineIndex = -2;
-    let resolved = false;
+    let settled = false;
+
+    const settle = () => {
+      if (!settled) {
+        settled = true;
+        resolve();
+      }
+    };
+
+    // Rede de segurança: se em 7s nada chegou (nem sucesso, nem erro), libera
+    // a tela mesmo assim em vez de travar para sempre em "Carregando música…".
+    const safetyTimeout = setTimeout(settle, 7000);
 
     new YouTubeEmbed(container, song.youtubeId, {
       onReady: () => {
-        if (!resolved) {
-          resolved = true;
-          resolve();
-        }
+        clearTimeout(safetyTimeout);
+        settle();
+      },
+      onError: (code) => {
+        clearTimeout(safetyTimeout);
+        settle();
+        showEmbedError(song, code);
       },
       onTimeUpdate: (currentTime, duration) => {
         if (duration > 0) {
@@ -102,6 +116,20 @@ function mountYouTubePlayer(container: HTMLElement, song: Song, lyrics: LyricLin
       },
     });
   });
+}
+
+function showEmbedError(song: Song, code: number): void {
+  // 101 e 150 = o dono do vídeo desativou a reprodução em players incorporados.
+  const isEmbedRestricted = code === 101 || code === 150;
+  const watchUrl = `https://www.youtube.com/watch?v=${encodeURIComponent(song.youtubeId)}`;
+
+  const message = isEmbedRestricted
+    ? `O dono deste vídeo desativou a reprodução incorporada (código ${code}). Esta música não pode ser usada no karaokê enquanto isso não mudar — escolha outra ou assista direto no YouTube.`
+    : `O YouTube retornou um erro ao carregar este vídeo (código ${code}).`;
+
+  els.lineCurrent.textContent = message;
+  els.linePrev.textContent = "\u00A0";
+  els.lineNext.innerHTML = `<a href="${watchUrl}" target="_blank" rel="noopener" style="color:inherit">Abrir no YouTube ↗</a>`;
 }
 
 function renderLyricLines(lyrics: LyricLine[], activeIndex: number): void {
