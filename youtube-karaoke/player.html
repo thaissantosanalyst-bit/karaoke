@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <title>Karaokê YouTube — Cantando</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Manrope:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="player.css" />
+</head>
+<body>
+  <div class="stage" id="stage" hidden>
+    <a class="stage__back" href="popup.html">← Biblioteca</a>
+
+    <header class="stage__header">
+      <div class="stage__meta">
+        <img id="song-thumb" class="stage__thumb" src="" alt="" />
+        <div>
+          <p class="stage__eyebrow">Agora cantando</p>
+          <h1 id="song-title" class="stage__title"></h1>
+          <p id="song-artist" class="stage__artist"></p>
+        </div>
+      </div>
+      <button id="fav-btn" class="fav-btn-lg" type="button" aria-pressed="false" title="Favoritar">☆</button>
+    </header>
+
+    <div class="stage__video-wrap">
+      <div id="yt-player"></div>
+    </div>
+
+    <div class="progress">
+      <div class="progress__bar" id="progress-bar"></div>
+    </div>
+    <div class="progress__times">
+      <span id="time-current">0:00</span>
+      <span id="time-total">--:--</span>
+    </div>
+
+    <section class="prompter" aria-live="polite">
+      <p class="prompter__line prompter__line--prev" id="line-prev">&nbsp;</p>
+      <p class="prompter__line prompter__line--current" id="line-current">Prepare-se…</p>
+      <p class="prompter__line prompter__line--next" id="line-next">&nbsp;</p>
+    </section>
+
+    <!-- TODO (Fase 3): painel de pontuação em tempo real (combo, precisão, pitch) entra aqui -->
+  </div>
+
+  <p class="state-message" id="error-message" hidden>
+    Não foi possível carregar esta música.<br />
+    <a href="popup.html">Voltar para a biblioteca</a>
+  </p>
+
+  <p class="state-message" id="loading-message">Carregando música…</p>
+
+  <script type="module" src="dist/player.js"></script>
+</body>
+</html>

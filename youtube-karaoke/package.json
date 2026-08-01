@@ -1,0 +1,16 @@
+{
+  "name": "youtube-karaoke-extension",
+  "version": "0.1.0",
+  "description": "Extensão Chrome (MV3) de Karaokê com playbacks públicos do YouTube — Fase 1 (MVP)",
+  "private": true,
+  "scripts": {
+    "build": "tsc -p tsconfig.json && npm run copy:assets",
+    "watch": "tsc -p tsconfig.json --watch",
+    "copy:assets": "node scripts/copy-assets.js",
+    "clean": "rm -rf dist"
+  },
+  "devDependencies": {
+    "typescript": "^5.5.4",
+    "@types/chrome": "^0.0.270"
+  }
+}

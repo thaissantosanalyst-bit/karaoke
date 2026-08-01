@@ -1,0 +1,330 @@
+/*
+ * Tema "Stage Light Marquee"
+ * ---------------------------------------------------------------------------
+ * Paleta e tipografia compartilhadas por popup.html e player.html.
+ * Conceito: um camarim/palco escuro iluminado por dois refletores de cor —
+ * âmbar (ação/foco) e magenta (destaque/ativo) — sobre veludo quase-preto.
+ */
+
+:root {
+  --stage-black: #0b0b10;
+  --stage-curtain: #17141f;
+  --stage-curtain-raised: #201c2b;
+  --spotlight-amber: #ffb238;
+  --spotlight-amber-dim: #8a6323;
+  --gel-magenta: #ff4d8d;
+  --mic-silver: #c9cdd6;
+  --text-primary: #edeaf5;
+  --text-muted: #9691a8;
+  --hairline: rgba(201, 205, 214, 0.12);
+
+  --font-display: "Bebas Neue", "Arial Narrow", sans-serif;
+  --font-body: "Manrope", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  width: 400px;
+  max-height: 580px;
+  background: var(--stage-black);
+  color: var(--text-primary);
+  font-family: var(--font-body);
+  overflow: hidden;
+}
+
+/* Quando player.html reaproveita este arquivo numa aba cheia, a largura fixa
+   do popup daria um bloco pequeno centralizado — então relaxamos aqui. */
+body.is-full-page {
+  width: 100%;
+  max-height: none;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+}
+body.is-full-page .app {
+  width: 100%;
+  max-width: 480px;
+  max-height: none;
+}
+
+.app {
+  display: flex;
+  flex-direction: column;
+  height: 580px;
+}
+
+/* ---------- Header ---------- */
+
+.app__header {
+  position: relative;
+  padding: 18px 18px 12px;
+  background: linear-gradient(180deg, var(--stage-curtain) 0%, var(--stage-black) 100%);
+  border-bottom: 1px solid var(--hairline);
+  overflow: hidden;
+}
+
+.app__spotlight {
+  position: absolute;
+  top: -60px;
+  left: 50%;
+  width: 260px;
+  height: 180px;
+  transform: translateX(-50%);
+  background: radial-gradient(ellipse at center, rgba(255, 178, 56, 0.28) 0%, rgba(255, 178, 56, 0) 70%);
+  pointer-events: none;
+}
+
+.app__title-row {
+  position: relative;
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+
+.app__title {
+  font-family: var(--font-display);
+  font-size: 30px;
+  letter-spacing: 0.04em;
+  margin: 0;
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+.app__title-accent {
+  color: var(--gel-magenta);
+}
+
+.app__badge {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--stage-black);
+  background: var(--mic-silver);
+  padding: 3px 8px;
+  border-radius: 999px;
+}
+
+.search {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--stage-curtain-raised);
+  border: 1px solid var(--hairline);
+  border-radius: 10px;
+  padding: 9px 12px;
+  margin-bottom: 12px;
+}
+
+.search__icon {
+  color: var(--text-muted);
+  flex-shrink: 0;
+}
+
+.search input {
+  all: unset;
+  flex: 1;
+  font-family: var(--font-body);
+  font-size: 13px;
+  color: var(--text-primary);
+}
+
+.search input::placeholder {
+  color: var(--text-muted);
+}
+
+.chips {
+  display: flex;
+  gap: 6px;
+  overflow-x: auto;
+  padding-bottom: 2px;
+  scrollbar-width: none;
+}
+.chips::-webkit-scrollbar {
+  display: none;
+}
+
+.chip {
+  flex-shrink: 0;
+  font-family: var(--font-body);
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-muted);
+  background: transparent;
+  border: 1px solid var(--hairline);
+  border-radius: 999px;
+  padding: 5px 12px;
+  cursor: pointer;
+  transition: color 0.15s ease, border-color 0.15s ease, background 0.15s ease;
+}
+
+.chip:hover {
+  color: var(--text-primary);
+  border-color: var(--mic-silver);
+}
+
+.chip.is-active {
+  color: var(--stage-black);
+  background: var(--spotlight-amber);
+  border-color: var(--spotlight-amber);
+}
+
+/* ---------- Lista de músicas ---------- */
+
+.song-list {
+  flex: 1;
+  overflow-y: auto;
+  padding: 6px 10px;
+}
+
+.song-list::-webkit-scrollbar {
+  width: 6px;
+}
+.song-list::-webkit-scrollbar-thumb {
+  background: var(--stage-curtain-raised);
+  border-radius: 999px;
+}
+
+.song-row {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px;
+  border-radius: 10px;
+  border-left: 3px solid transparent;
+  cursor: default;
+  transition: background 0.15s ease, border-color 0.15s ease;
+}
+
+.song-row:hover {
+  background: var(--stage-curtain);
+  border-left-color: var(--spotlight-amber);
+}
+
+.song-row__thumb {
+  width: 48px;
+  height: 48px;
+  border-radius: 6px;
+  object-fit: cover;
+  background: var(--stage-curtain-raised);
+  flex-shrink: 0;
+}
+
+.song-row__info {
+  flex: 1;
+  min-width: 0;
+}
+
+.song-row__title {
+  margin: 0;
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--text-primary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.song-row__artist {
+  margin: 2px 0 0;
+  font-size: 12px;
+  color: var(--text-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.song-row__meta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 4px;
+  font-size: 11px;
+  color: var(--text-muted);
+}
+
+.level-dots {
+  letter-spacing: 1px;
+  color: var(--spotlight-amber-dim);
+}
+.level-dots[data-active="true"] {
+  color: var(--spotlight-amber);
+}
+
+.song-row__actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.fav-btn {
+  all: unset;
+  cursor: pointer;
+  font-size: 16px;
+  line-height: 1;
+  color: var(--hairline);
+  padding: 4px;
+}
+.fav-btn[aria-pressed="true"] {
+  color: var(--spotlight-amber);
+}
+
+.sing-btn {
+  all: unset;
+  cursor: pointer;
+  font-family: var(--font-body);
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  color: var(--stage-black);
+  background: var(--spotlight-amber);
+  padding: 7px 12px;
+  border-radius: 999px;
+  transition: transform 0.1s ease, background 0.15s ease;
+}
+.sing-btn:hover {
+  background: #ffc561;
+}
+.sing-btn:active {
+  transform: scale(0.96);
+}
+
+/* ---------- Estado vazio ---------- */
+
+.empty-state {
+  display: none;
+  text-align: center;
+  color: var(--text-muted);
+  font-size: 13px;
+  padding: 40px 20px;
+  line-height: 1.6;
+}
+.empty-state span {
+  font-size: 11.5px;
+  opacity: 0.8;
+}
+
+/* ---------- Footer ---------- */
+
+.app__footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 16px;
+  border-top: 1px solid var(--hairline);
+  font-size: 11px;
+  color: var(--text-muted);
+}

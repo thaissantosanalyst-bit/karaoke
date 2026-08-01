@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <title>Karaokê YouTube</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Manrope:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="app__header">
+      <div class="app__spotlight" aria-hidden="true"></div>
+
+      <div class="app__title-row">
+        <h1 class="app__title">Karaokê<span class="app__title-accent">.</span></h1>
+        <span class="app__badge">Fase 1 · MVP</span>
+      </div>
+
+      <label class="search" for="search-input">
+        <svg class="search__icon" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+          <circle cx="7" cy="7" r="5.25" stroke="currentColor" stroke-width="1.5" />
+          <path d="M14 14L11 11" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
+        </svg>
+        <input id="search-input" type="search" placeholder="Buscar música ou artista…" autocomplete="off" />
+      </label>
+
+      <nav class="chips" id="category-chips" aria-label="Categorias"></nav>
+    </header>
+
+    <main class="song-list" id="song-list" aria-live="polite">
+      <!-- linhas de música injetadas via popup.ts -->
+    </main>
+
+    <p class="empty-state" id="empty-state" hidden>
+      Nenhuma música encontrada.<br />
+      <span>Tente outro termo ou categoria.</span>
+    </p>
+
+    <footer class="app__footer">
+      <span id="song-count"></span>
+      <span class="app__footer-hint">clique em ⭐ para favoritar</span>
+    </footer>
+  </div>
+
+  <script type="module" src="dist/popup.js"></script>
+</body>
+</html>

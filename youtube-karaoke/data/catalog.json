@@ -1,0 +1,54 @@
+{
+  "version": 1,
+  "updatedAt": "2026-08-01T00:00:00Z",
+  "songs": [
+    {
+      "id": "sample-001",
+      "title": "[CONFIRMAR TÍTULO] — faixa de exemplo 1",
+      "artist": "[CONFIRMAR ARTISTA]",
+      "category": "Exemplo",
+      "language": "pt-BR",
+      "year": null,
+      "level": 3,
+      "youtubeId": "CfQtrMhXQFg",
+      "thumbnail": "https://img.youtube.com/vi/CfQtrMhXQFg/hqdefault.jpg",
+      "lyricsFile": "data/lyrics/sample-001.lrc",
+      "durationSeconds": null,
+      "tags": ["exemplo"],
+      "status": "ativo",
+      "adminNotes": "Placeholder gerado a partir do link fornecido pelo usuário. Não foi possível confirmar título/artista/duração automaticamente — edite estes campos e o arquivo .lrc antes de publicar."
+    },
+    {
+      "id": "sample-002",
+      "title": "[CONFIRMAR TÍTULO] — faixa de exemplo 2",
+      "artist": "[CONFIRMAR ARTISTA]",
+      "category": "Exemplo",
+      "language": "pt-BR",
+      "year": null,
+      "level": 3,
+      "youtubeId": "3fC_wuiZ8Lk",
+      "thumbnail": "https://img.youtube.com/vi/3fC_wuiZ8Lk/hqdefault.jpg",
+      "lyricsFile": "data/lyrics/sample-002.lrc",
+      "durationSeconds": null,
+      "tags": ["exemplo"],
+      "status": "ativo",
+      "adminNotes": "Placeholder gerado a partir do link fornecido pelo usuário. Não foi possível confirmar título/artista/duração automaticamente — edite estes campos e o arquivo .lrc antes de publicar."
+    },
+    {
+      "id": "sample-003",
+      "title": "[CONFIRMAR TÍTULO] — faixa de exemplo 3",
+      "artist": "[CONFIRMAR ARTISTA]",
+      "category": "Exemplo",
+      "language": "pt-BR",
+      "year": null,
+      "level": 3,
+      "youtubeId": "Pvyr14QHd14",
+      "thumbnail": "https://img.youtube.com/vi/Pvyr14QHd14/hqdefault.jpg",
+      "lyricsFile": "data/lyrics/sample-003.lrc",
+      "durationSeconds": null,
+      "tags": ["exemplo"],
+      "status": "ativo",
+      "adminNotes": "Placeholder gerado a partir do link fornecido pelo usuário. Não foi possível confirmar título/artista/duração automaticamente — edite estes campos e o arquivo .lrc antes de publicar."
+    }
+  ]
+}
